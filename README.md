@@ -4,8 +4,8 @@ The HP-86B has a composite video output with a monochrome NTSC signal with a ref
 standard. Commercially available composite-to-hdmi adapters are often not able to process the signal and the first column and one line is missing.
 
 This adapter consists of a Paspberry Pi Pico 2 and an AdaFruit "DVI Sock" HDMI breakout. The Pico connects via an 74LVC245 buffer to four TTL signals on the computer's main board:
-pixel clock (MCLK), pixel data (QH), horizontal and vertical sync. The 74LVC245 shifts the signal level to 3.3V for the PICO. The Pico firmware samples the video signal,
-stores a frame, and sends it to the HDMI output as a standard 640x480 60fps videostream. The color can be set in the source code; defaults for white, phosphor green and amber are listed.
+pixel clock (MCLK), pixel data (QH), horizontal and vertical sync. The 74LVC245 shifts the signal level to 3.3V. The Pico firmware samples the video signal,
+stores frame by frame, and sends them to the HDMI output as a standard 640x480 60fps videostream. The color can be set in the source code; defaults for white, phosphor green and amber are listed.
 
 The repository contains hp86b_hdmi.c, hp86b_capture.pio and CMakeLists.txt for VSC using the Raspberry Pi Pico VS Code Extension. In addition you need the https://github.com/fliperama86/pico_hdmi library.
 The executable hp86b_hdmi.uf2 can be downloaded directly to the Pico. HP86B_HDMI_Interface_Documentation.doc contains all details and references.

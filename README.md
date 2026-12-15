@@ -2,7 +2,7 @@
 
 The HP-86B has a composite video output with a monochrome NTSC signal and a refresh rate of 60 Hz. Its timing and format differ slightly from the NTSC standard. Commercially available composite-to-HDMI adapters are often unable to process the signal correctly, causing the first column and one line to be missing.
 
-This adapter consists of a Raspberry Pi Pico 2 and an Adafruit DVI Sock HDMI breakout board. The Pico connects through a 74LVC245 buffer to four TTL signals on the computer's main board:
+This adapter consists of a Raspberry Pi Pico 2 and an [`Adafruit DVI Sock HDMI`](https://www.adafruit.com/product/5957) breakout board. The Pico connects through a 74LVC245 buffer to four TTL signals on the computer's main board:
 
 - Pixel clock (MCLK)
 - Pixel data (QH)

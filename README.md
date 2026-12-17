@@ -9,11 +9,13 @@ This adapter consists of a Raspberry Pi Pico 2 and an [`Adafruit DVI Sock HDMI`]
 - Horizontal sync
 - Vertical sync
 
-The 74LVC245 shifts the signal levels to 3.3 V. The Pico firmware samples the video signal, stores it frame by frame, and sends it to the HDMI output as a standard 640 × 480, 60 fps video stream. The color can be set in the source code; default values for white, phosphor green, and amber are provided.
+The 74LVC245 shifts the signal levels to 3.3 V. The 74LVC245 can be omitted if the Pico is powered from the HP-86B's +5V rail (Variant B in the documentation/schematic). Thanks to Russell.
 
-The repository contains `hp86b_hdmi.c`, `hp86b_capture.pio`, and `CMakeLists.txt` for use with Visual Studio Code and the Raspberry Pi Pico VS Code Extension. You also need the [`pico_hdmi`](https://github.com/fliperama86/pico_hdmi) library.
+The Pico firmware samples the video signal, stores it frame by frame, and sends it to the HDMI output as a standard 640 × 480, 60 fps video stream. The color can be set in the source code; default values for white, phosphor green, and amber are provided.
 
-The executable, `hp86b_hdmi.uf2`, can be copied directly to the Pico. The file `HP86B_HDMI_Interface_Documentation.doc` contains all the details and references.
+The repository contains `hp86b_hdmi.c`, `hp86b_capture.pio`, and `CMakeLists.txt` for use with Visual Studio Code and the Raspberry Pi Pico VS Code Extension. You also need the [`pico_hdmi`](https://github.com/fliperama86/pico_hdmi) library. The executable, `hp86b_hdmi.uf2`, can be downloaded directly to the Pico. 
+
+The file `HP86B_HDMI_Interface_Documentation.doc` contains all the details and references.
 
 Here is the prototype assembly. I will add a picture of the final assembly once it is complete.
 

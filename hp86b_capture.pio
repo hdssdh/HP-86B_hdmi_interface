@@ -1,4 +1,4 @@
-; HP-86B video capture, stage 1c (UNTESTED)
+; HP-86B video capture
 ;
 ; IN base = GPIO of QH; the next three GPIOs are fixed:
 ;   Pin 0 = QH (pixel)   Pin 1 = MCLK   Pin 2 = HORIZ   Pin 3 = VERT

@@ -1,0 +1,44 @@
+; HP-86B video capture, stage 1c (UNTESTED)
+;
+; IN base = GPIO of QH; the next three GPIOs are fixed:
+;   Pin 0 = QH (pixel)   Pin 1 = MCLK   Pin 2 = HORIZ   Pin 3 = VERT
+;
+; Assumption: one line has exactly 784 MCLK clocks (= 112 skipped + 672 sampled).
+; The program synchronises to the falling Horiz edge only ONCE at start-up and
+; then free-runs on the MCLK clock. It no longer waits for Horiz in every line
+; and therefore cannot miss a line.
+;
+; Each line puts 28 words into the RX FIFO:
+;   7 status words (all pins), read after every 16 clocks (clock 16, 32, ... 112).
+;     Bit 2 = HORIZ, bit 3 = VERT.
+;   21 data words = 672 pixels, MSB = first pixel
+
+.program hp86b_capture
+
+    wait 1 pin 2            ; once: wait for Horiz high
+    wait 0 pin 2            ; falling edge of Horiz
+    wait 0 pin 1            ; wait for MCLK low ...
+    wait 1 pin 1            ; ... then the rising edge: far away from the Horiz edge
+
+.wrap_target
+    set y, 6                ; skip 7 x 16 = 112 clocks
+skip_o:
+    set x, 15
+skip_i:
+    wait 1 pin 1
+    wait 0 pin 1            ; falling MCLK edge = one clock
+    jmp x-- skip_i
+    mov isr, pins           ; status word after every 16 clocks
+    push block
+    jmp y-- skip_o
+
+    set y, 20               ; 21 words x 32 pixels
+cap_o:
+    set x, 31
+cap_i:
+    wait 1 pin 1
+    wait 0 pin 1            ; falling MCLK edge
+    in pins, 1              ; sample QH (autopush after 32 bits)
+    jmp x-- cap_i
+    jmp y-- cap_o
+.wrap
